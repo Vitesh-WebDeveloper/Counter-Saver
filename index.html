@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Counter even in refresh</title>
+</head>
+<body>
+    <h1>Count Saver in LocalStorage</h1>
+    <p id="para">
+    0
+    </p>
+<button id="inc">increase</button>
+<button id="dec">decrease</button>
+<button id="res">reset</button>
+<script>
+  let count = Number(localStorage.getItem("count")) || 0;
+
+  let para = document.getElementById("para");
+  let inc = document.getElementById("inc");
+  let dec = document.getElementById("dec");
+  let res = document.getElementById("res");
+
+  para.innerText = count;
+
+  let saveCount = () => {
+    localStorage.setItem("count", count);
+    para.innerText = count;
+  };
+
+  let increaseCount = () => {
+    count++;
+    saveCount();
+  };
+
+  let decreaseCount = () => {
+    count--;
+    saveCount();
+  };
+
+  let resetCount = () => {
+    count = 0;
+    saveCount();
+  };
+
+  inc.addEventListener("click", increaseCount);
+  dec.addEventListener("click", decreaseCount);
+  res.addEventListener("click", resetCount);
+</script>
+</body>
+</html>
